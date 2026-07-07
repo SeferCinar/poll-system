@@ -4,15 +4,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "node server/index.js",
+    "dev": "concurrently -n worker,client -c yellow,green \"npm run dev:worker\" \"npm run dev:client\"",
+    "dev:worker": "cd worker && npx wrangler dev --port 8787",
     "dev:client": "vite",
+    "dev:legacy": "concurrently -n server,client -c blue,green \"node server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "node server/index.js",
     "preview": "vite preview"
   },
   "dependencies": {
     "express": "^4.21.2",
+    "react-router-dom": "^7.18.1",
     "ws": "^8.18.0"
   },
   "devDependencies": {

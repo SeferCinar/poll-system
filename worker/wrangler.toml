@@ -1,0 +1,19 @@
+name = "pollsystem-api"
+main = "src/index.ts"
+compatibility_date = "2025-07-07"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pollsystem-db"
+database_id = "daee5e56-dc35-4cb0-b572-7ef99ea77a9b"
+
+[[durable_objects.bindings]]
+name = "POLL_ROOM"
+class_name = "PollRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PollRoom"]
+
+[vars]
+JWT_SECRET = "dev-secret-change-me-in-production"

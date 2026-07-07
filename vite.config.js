@@ -7,7 +7,8 @@ export default defineConfig({
     port: 5173,
     host: true,
     proxy: {
-      '/ws': { target: 'ws://localhost:3001', ws: true },
+      '/api': 'http://localhost:8787',
+      '/ws': { target: 'ws://localhost:8787', ws: true },
     },
   },
 });
